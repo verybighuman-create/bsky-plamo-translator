@@ -1,0 +1,167 @@
+/* Hide Bluesky's built-in inline Translate link and dropdown Translate button */
+html.bsky-plamo-hide-native [data-testid^="feedItem-by-"] [role="link"][aria-label="번역"],
+html.bsky-plamo-hide-native [data-testid^="feedItem-by-"] [role="link"][aria-label="Translate"],
+html.bsky-plamo-hide-native [data-testid^="feedItem-by-"] [role="link"][aria-label="翻訳"],
+html.bsky-plamo-hide-native [data-testid^="feedItem-by-"] [role="link"][aria-label="翻译"],
+html.bsky-plamo-hide-native [data-testid^="feedItem-by-"] [role="link"][aria-label="翻譯"],
+html.bsky-plamo-hide-native [data-testid^="postThreadItem-by-"] [role="link"][aria-label="번역"],
+html.bsky-plamo-hide-native [data-testid^="postThreadItem-by-"] [role="link"][aria-label="Translate"],
+html.bsky-plamo-hide-native [data-testid^="postThreadItem-by-"] [role="link"][aria-label="翻訳"],
+html.bsky-plamo-hide-native [data-testid^="postThreadItem-by-"] [role="link"][aria-label="翻译"],
+html.bsky-plamo-hide-native [data-testid^="postThreadItem-by-"] [role="link"][aria-label="翻譯"],
+html.bsky-plamo-hide-native [data-testid="contentHider-post"] [role="link"][aria-label="번역"],
+html.bsky-plamo-hide-native [data-testid="contentHider-post"] [role="link"][aria-label="Translate"],
+html.bsky-plamo-hide-native [data-testid="postDropdownTranslateBtn"],
+.bsky-plamo-native-hidden {
+  display: none !important;
+}
+
+/* Hide original React post text node without mutating React's managed DOM */
+.bsky-plamo-hidden-original {
+  display: none !important;
+}
+
+/* X-style translation header placed directly above post text */
+.bsky-plamo-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+  margin: 1px 0 4px 0;
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 400;
+  color: var(--bsky-plamo-muted, #6f7c8a);
+  user-select: none;
+  cursor: default;
+  max-width: 100%;
+}
+
+.bsky-plamo-icon {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  color: var(--bsky-plamo-muted, #6f7c8a);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bsky-plamo-icon svg {
+  width: 14px;
+  height: 14px;
+  display: block;
+}
+
+.bsky-plamo-lang {
+  color: var(--bsky-plamo-muted, #6f7c8a);
+  letter-spacing: -0.01em;
+}
+
+.bsky-plamo-toggle {
+  appearance: none;
+  -webkit-appearance: none;
+  background: transparent;
+  border: none;
+  padding: 1px 3px;
+  margin: 0;
+  font: inherit;
+  font-weight: 500;
+  color: var(--bsky-plamo-accent, #1083fe);
+  cursor: pointer;
+  border-radius: 4px;
+  line-height: inherit;
+  transition: opacity 0.12s ease, background-color 0.12s ease;
+}
+
+.bsky-plamo-toggle:hover {
+  text-decoration: underline;
+  background-color: rgba(16, 131, 254, 0.08);
+}
+
+.bsky-plamo-toggle:active {
+  opacity: 0.72;
+}
+
+.bsky-plamo-toggle:focus-visible {
+  outline: 2px solid var(--bsky-plamo-accent, #1083fe);
+  outline-offset: 1px;
+}
+
+.bsky-plamo-toggle.is-error {
+  color: #e5534b;
+}
+
+.bsky-plamo-status-loading {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--bsky-plamo-muted, #6f7c8a);
+  font-size: 12.5px;
+}
+
+.bsky-plamo-spinner {
+  width: 11px;
+  height: 11px;
+  border: 1.7px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  display: inline-block;
+  animation: bsky-plamo-spin 0.75s linear infinite;
+  opacity: 0.75;
+}
+
+@keyframes bsky-plamo-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Translated post text container matching Bluesky typography */
+.bsky-plamo-translated {
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  margin: 0;
+  padding: 0;
+  user-select: text;
+}
+
+.bsky-plamo-translated[hidden] {
+  display: none !important;
+}
+
+.bsky-plamo-link {
+  color: var(--bsky-plamo-accent, #1083fe);
+  text-decoration: none;
+}
+
+.bsky-plamo-link:hover {
+  text-decoration: underline;
+}
+
+.bsky-plamo-thread-num {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 0 6px;
+  border-radius: 999px;
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: 500;
+  vertical-align: middle;
+  background: rgba(128, 145, 165, 0.18);
+  color: var(--bsky-plamo-muted, #8c9bab);
+}
+
+/* Dark / Dim Bluesky theme adaptations */
+html.bsky-plamo-dark {
+  --bsky-plamo-muted: #8c9bab;
+  --bsky-plamo-accent: #208bfe;
+}
+
+html.bsky-plamo-light {
+  --bsky-plamo-muted: #5a6c7d;
+  --bsky-plamo-accent: #0070ff;
+}
