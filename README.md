@@ -26,4 +26,12 @@
 
 - 처음 모델을 다운로드한 뒤에는 브라우저 로컬 저장소(OPFS)에 캐시되어 오프라인에서도 빠르게 재로딩됩니다.
 - GPU 드라이버에 따라 WebGPU 초기화 오류가 발생할 경우, 팝업 하단 **실행 장치** 설정을 `CPU 전용 (WASM)`으로 변경할 수 있습니다.
-- PLaMo 3 Translate 모델은 Preferred Networks의 [PLaMo Community License](https://plamo.preferredai.jp/info/plamo-community-license-en)를 따릅니다(개인·비상업 용도 무료).
+
+## 라이선스
+
+**Built with PLaMo**
+
+- **번역 모델**: PLaMo 3 Translate는 Preferred Networks의 [PLaMo Community License](https://plamo.preferredai.jp/info/plamo-community-license-en)를 따릅니다. 모델을 내려받아 쓰면 이 계약이 적용됩니다.
+  - 개인·학술 등 비상업 용도는 무료입니다. 상업적으로 쓰려면 사전 등록 등 계약서 3조의 조건을 충족해야 합니다.
+  - 계약서 사본: [영어](licenses/PLaMo-Community-License-en.txt), [일본어](licenses/PLaMo-Community-License-ja.txt)
+- **외부 오픈소스**: wllama, llama.cpp 등 포함된 오픈소스의 저작권 고지와 라이선스 전문은 [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md)에 있습니다.
